@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>菁静皂艺 - 乌斯曼草侧柏叶洗发皂</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <!-- AOS Animation Library -->
+    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2D5D48',
+                        secondary: '#4A7D5F',
+                        accent: '#8FBC8F',
+                        light: '#F5F5DC',
+                        dark: '#1A3636'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    backgroundImage: {
+                        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            }
+            .bg-blur {
+                backdrop-filter: blur(8px);
+            }
+            .transition-all-300 {
+                transition: all 300ms ease-in-out;
+            }
+            .hover-scale {
+                transition: transform 0.3s ease;
+            }
+            .hover-scale:hover {
+                transform: scale(1.05);
+            }
+        }
+        
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            scroll-behavior: smooth;
+        }
+        
+        .hero-section {
+            /* 修改：主页横幅 - 效果图1.png */
+            background-image: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.2)), url('images/效果图1.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #2D5D48;
+        }
+        
+        @media (max-width: 640px) {
+            .hero-section {
+                min-height: 80vh;
+                padding: 2rem 1rem;
+            }
+            
+            .mobile-text-bg {
+                background-color: rgba(45, 93, 72, 0.95);
+                padding: 2rem !important;
+                border-radius: 12px;
+            }
+        }
+        
+        .ingredients-bg {
+            /* 这里的背景图如果需要替换也可以把图片放入images文件夹并修改下面路径，目前保留原样式背景或建议使用深绿色背景 */
+            background-color: #2D5D48; 
+            background-image: linear-gradient(rgba(45, 93, 72, 0.9), rgba(45, 93, 72, 0.8));
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        .feature-card {
+            transition: all 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .ingredient-card {
+            transition: all 0.3s ease;
+        }
+        
+        .ingredient-card:hover {
+            transform: scale(1.03);
+        }
+        
+        .usage-step {
+            transition: all 0.3s ease;
+        }
+        
+        .usage-step:hover {
+            transform: translateY(-5px);
+        }
+        
+        .product-image-container {
+            position: relative;
+        }
+        
+        .product-image-container:before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            background: linear-gradient(45deg, #2D5D48, #8FBC8F);
+            border-radius: 12px;
+            z-index: -1;
+            transition: all 0.3s ease;
+        }
+        
+        .product-image-container:hover:before {
+            transform: rotate(5deg);
+        }
+    </style>
+</head>
+<body class="bg-light text-dark">
+    <!-- 导航栏 -->
+    <nav class="bg-white bg-opacity-90 bg-blur fixed w-full z-50 shadow-md">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center">
+                <!-- 修改：导航栏logo - logo2.png -->
+                <img src="images/logo2.png" alt="菁静皂艺" class="h-12">
+                <span class="ml-3 text-xl font-bold text-primary">菁静皂艺</span>
+            </div>
+            
+            <!-- 桌面导航 -->
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#home" class="text-primary hover:text-secondary font-medium transition-all-300">首页</a>
+                <a href="#products" class="text-primary hover:text-secondary font-medium transition-all-300">产品展示</a>
+                <a href="#features" class="text-primary hover:text-secondary font-medium transition-all-300">核心卖点</a>
+                <a href="#ingredients" class="text-primary hover:text-secondary font-medium transition-all-300">成分解析</a>
+                <a href="#usage" class="text-primary hover:text-secondary font-medium transition-all-300">使用体验</a>
+                <a href="#product-features" class="text-primary hover:text-secondary font-medium transition-all-300">核心特性</a>
+            </div>
+            
+            <!-- 移动端菜单按钮 -->
+            <div class="md:hidden">
+                <button id="menu-toggle" class="text-primary focus:outline-none">
+                    <i class="fa fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- 移动端导航菜单 -->
+        <div id="mobile-menu" class="md:hidden hidden bg-white shadow-lg absolute w-full">
+            <div class="container mx-auto px-4 py-3 flex flex-col space-y-4">
+                <a href="#home" class="text-primary hover:text-secondary font-medium py-2 transition-all-300">首页</a>
+                <a href="#products" class="text-primary hover:text-secondary font-medium py-2 transition-all-300">产品展示</a>
+                <a href="#features" class="text-primary hover:text-secondary font-medium py-2 transition-all-300">核心卖点</a>
+                <a href="#ingredients" class="text-primary hover:text-secondary font-medium py-2 transition-all-300">成分解析</a>
+                <a href="#usage" class="text-primary hover:text-secondary font-medium py-2 transition-all-300">使用体验</a>
+                <a href="#product-features" class="text-primary hover:text-secondary font-medium py-2 transition-all-300">核心特性</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero/Banner 区 -->
+    <section id="home" class="pt-16">
+        <!-- 统一的hero区域，背景图已在CSS中修改为 效果图1.png -->
+        <div class="hero-section">
+            <div class="container mx-auto px-4 py-16">
+                <div class="max-w-3xl mx-auto text-center mobile-text-bg md:bg-transparent md:p-0 p-8 rounded-lg" data-aos="fade-up" data-aos-duration="1000">
+                    <h1 class="text-4xl md:text-6xl font-bold text-white mb-6 text-shadow">乌斯曼草侧柏叶洗发皂</h1>
+                    <p class="text-xl md:text-2xl text-white mb-10 text-shadow">植萃养发，让发丝自带清爽滤镜</p>
+                    <p class="text-lg md:text-xl text-white mb-12 max-w-2xl mx-auto">以自然植萃之力，洗出蓬松柔滑的「空气感」秀发</p>
+                    <div class="flex justify-center">
+                        <a href="#features" class="bg-white bg-opacity-20 backdrop-blur-sm text-white border border-white px-8 py-3 rounded-full text-lg font-medium hover:bg-opacity-30 transition-all-300">了解更多</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 产品展示区 -->
+    <section id="products" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold text-primary mb-4">产品展示</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">天然植萃洗发皂，为您带来全新的洗护体验</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
+                <div class="product-image-container" data-aos="fade-right">
+                    <!-- 修改：产品展示 - 效果图2.png -->
+                    <img src="images/效果图2.png" alt="乌斯曼草侧柏叶洗发皂" class="w-full max-w-md mx-auto rounded-lg shadow-xl">
+                </div>
+                
+                <div data-aos="fade-left">
+                    <h3 class="text-2xl md:text-3xl font-bold text-primary mb-6">乌斯曼草侧柏叶洗发皂</h3>
+                    <p class="text-lg text-gray-700 mb-8">我们的洗发皂采用传统工艺与现代科技结合，精选乌斯曼草、侧柏叶等天然植萃成分，为您带来温和而有效的清洁体验。</p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <div class="bg-primary bg-opacity-10 w-16 h-16 rounded-full flex items-center justify-center mr-4">
+                                <i class="fa fa-leaf text-primary text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-semibold text-primary mb-2">天然植萃成分</h4>
+                                <p class="text-gray-600">乌斯曼草、侧柏叶等多种天然植物精华，温和滋养头皮和发丝</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="bg-primary bg-opacity-10 w-16 h-16 rounded-full flex items-center justify-center mr-4">
+                                <i class="fa fa-balance-scale text-primary text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-semibold text-primary mb-2">平衡水油</h4>
+                                <p class="text-gray-600">精准调节头皮油脂分泌，洗后发根轻盈，告别油扁塌</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="bg-primary bg-opacity-10 w-16 h-16 rounded-full flex items-center justify-center mr-4">
+                                <i class="fa fa-tint text-primary text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-semibold text-primary mb-2">深层滋养</h4>
+                                <p class="text-gray-600">润养发根，补充发丝水分，洗后发丝柔滑有光泽</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 核心卖点区 -->
+    <section id="features" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold text-primary mb-4">核心卖点</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">天然植萃洗护，为您带来全方位的头皮发丝呵护</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- 卖点1 -->
+                <div class="feature-card bg-white rounded-xl shadow-lg p-8" data-aos="fade-up" data-aos-delay="100">
+                    <div class="bg-primary bg-opacity-10 w-16 h-16 rounded-full flex items-center justify-center mb-6 mx-auto">
+                        <i class="fa fa-shield text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-primary mb-4 text-center">植萃温和清洁</h3>
+                    <p class="text-gray-600 text-center">摒弃刺激化工添加，以乌斯曼草、侧柏叶等植萃精华温和裹走污垢，清洁同时呵护头皮屏障，敏感头皮也能安心用。</p>
+                </div>
+                
+                <!-- 卖点2 -->
+                <div class="feature-card bg-white rounded-xl shadow-lg p-8" data-aos="fade-up" data-aos-delay="200">
+                    <div class="bg-primary bg-opacity-10 w-16 h-16 rounded-full flex items-center justify-center mb-6 mx-auto">
+                        <i class="fa fa-balance-scale text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-primary mb-4 text-center">平衡水油</h3>
+                    <p class="text-gray-600 text-center">精准调节头皮油脂分泌节奏，洗后发根轻盈 "支棱"，从发根到发尾都清爽不黏腻，油头星人也能拥有全天颅顶蓬松感。</p>
+                </div>
+                
+                <!-- 卖点3 -->
+                <div class="feature-card bg-white rounded-xl shadow-lg p-8" data-aos="fade-up" data-aos-delay="300">
+                    <div class="bg-primary bg-opacity-10 w-16 h-16 rounded-full flex items-center justify-center mb-6 mx-auto">
+                        <i class="fa fa-leaf text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-primary mb-4 text-center">润养发根</h3>
+                    <p class="text-gray-600 text-center">植萃成分深润发根、补充发丝水分，洗后发丝告别干枯毛躁，指尖划过是柔润顺滑的触感，自带自然光泽感。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 成分解析区 -->
+    <section id="ingredients" class="py-20 ingredients-bg text-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">植萃成分解析</h2>
+                <p class="text-lg max-w-2xl mx-auto">核心植萃・自然力加持，为您的秀发提供全方位滋养</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- 成分1 -->
+                <div class="ingredient-card bg-white bg-opacity-10 backdrop-blur-sm rounded-xl p-6 flex flex-col items-center text-center" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-32 h-32 rounded-full overflow-hidden mb-4 border-2 border-white">
+                        <!-- 修改：乌斯曼草图片 - 阿斯曼草.jpg -->
+                        <img src="images/阿斯曼草.jpg" alt="乌斯曼草" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">乌斯曼草</h3>
+                    <p>促进头皮血液循环，加速毛囊新发生长</p>
+                </div>
+                
+                <!-- 成分2 -->
+                <div class="ingredient-card bg-white bg-opacity-10 backdrop-blur-sm rounded-xl p-6 flex flex-col items-center text-center" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-32 h-32 rounded-full overflow-hidden mb-4 border-2 border-white">
+                        <!-- 修改：侧柏叶图片 - 侧柏叶.jpg -->
+                        <img src="images/侧柏叶.jpg" alt="侧柏叶" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">侧柏叶</h3>
+                    <p>调节头皮油脂代谢，从根源改善油头困扰，同时舒缓头皮不适感。</p>
+                </div>
+                
+                <!-- 成分3 -->
+                <div class="ingredient-card bg-white bg-opacity-10 backdrop-blur-sm rounded-xl p-6 flex flex-col items-center text-center" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-32 h-32 rounded-full overflow-hidden mb-4 border-2 border-white">
+                        <!-- 修改：人参/何首乌图片 - 何首乌人参.jpg -->
+                        <img src="images/何首乌人参.jpg" alt="何首乌人参" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">人参/何首乌</h3>
+                    <p>传统养发植萃，强韧发根，减少脱发，促进发丝健康生长。</p>
+                </div>
+                
+                <!-- 成分4 -->
+                <div class="ingredient-card bg-white bg-opacity-10 backdrop-blur-sm rounded-xl p-6 flex flex-col items-center text-center" data-aos="fade-up" data-aos-delay="400">
+                    <div class="w-32 h-32 rounded-full overflow-hidden mb-4 border-2 border-white">
+                        <!-- 修改：橄榄油/椰子油图片 - 油.jpg -->
+                        <img src="images/油.jpg" alt="橄榄油" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">橄榄油/椰子油</h3>
+                    <p>锁水保湿，修护毛鳞片，洗后头皮不紧绷、发丝不毛躁。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 使用体验区 -->
+    <section id="usage" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold text-primary mb-4">使用体验</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">清爽柔滑的洗护体验，让每一次洗头都成为享受</p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div data-aos="fade-right">
+                    <!-- 修改：使用效果 - 使用.png -->
+                    <img src="images/使用.png" alt="使用体验" class="w-full rounded-lg shadow-xl" style="border-radius: 8px;">
+                </div>
+                
+                <div>
+                    <h3 class="text-2xl md:text-3xl font-bold text-primary mb-6">洗后「清爽柔滑」体验</h3>
+                    <p class="text-lg text-gray-700 mb-8">打湿头发后轻揉洗发皂，绵密植萃泡沫裹覆发丝，冲洗后即刻感受：头皮清爽不紧绷，发根轻盈 "立" 起来，发丝柔滑不打结，随手一撩都是蓬松顺柔的质感，告别油扁塌与干枯毛躁的双重烦恼。</p>
+                    
+                    <div class="space-y-6">
+                        <!-- 使用步骤1 -->
+                        <div class="usage-step flex items-start">
+                            <div class="bg-primary text-white w-10 h-10 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                                1
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-semibold text-primary mb-2">湿润头发</h4>
+                                <p class="text-gray-600">用温水彻底湿润头发和头皮</p>
+                            </div>
+                        </div>
+                        
+                        <!-- 使用步骤2 -->
+                        <div class="usage-step flex items-start">
+                            <div class="bg-primary text-white w-10 h-10 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                                2
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-semibold text-primary mb-2">揉搓起泡</h4>
+                                <p class="text-gray-600">将洗发皂在手心或起泡网上揉搓出丰富泡沫</p>
+                            </div>
+                        </div>
+                        
+                        <!-- 使用步骤3 -->
+                        <div class="usage-step flex items-start">
+                            <div class="bg-primary text-white w-10 h-10 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                                3
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-semibold text-primary mb-2">轻柔按摩</h4>
+                                <p class="text-gray-600">将泡沫均匀涂抹在头发上，轻柔按摩头皮2-3分钟</p>
+                            </div>
+                        </div>
+                        
+                        <!-- 使用步骤4 -->
+                        <div class="usage-step flex items-start">
+                            <div class="bg-primary text-white w-10 h-10 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                                4
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-semibold text-primary mb-2">彻底冲洗</h4>
+                                <p class="text-gray-600">用清水彻底冲洗干净，避免残留物</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 产品特性展示区 -->
+    <section id="product-features" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold text-primary mb-4">三大核心特性</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">全新升级配方，带来卓越洗护体验</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- 香调特性 -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden transform transition-all duration-300 hover:shadow-xl hover:-translate-y-2" data-aos="fade-up" data-aos-delay="100">
+                    <div class="aspect-square overflow-hidden">
+                        <!-- 修改：香调 - 香调.png -->
+                        <img src="images/香调.png" alt="木质香调洗发皂" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold text-primary mb-4">香调 <span class="text-xl font-normal text-gray-500">清新好闻</span></h3>
+                        <ul class="space-y-3">
+                            <li class="flex items-start">
+                                <i class="fa fa-check-circle text-primary mt-1 mr-3"></i>
+                                <span>全新好闻</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check-circle text-primary mt-1 mr-3"></i>
+                                <span>木质香调</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check-circle text-primary mt-1 mr-3"></i>
+                                <span>撩发无药味</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- 泡沫特性 -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden transform transition-all duration-300 hover:shadow-xl hover:-translate-y-2" data-aos="fade-up" data-aos-delay="200">
+                    <div class="aspect-square overflow-hidden">
+                        <!-- 修改：泡沫 - 泡沫.png -->
+                        <img src="images/泡沫.png" alt="洗发皂泡沫" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold text-primary mb-4">泡沫 <span class="text-xl font-normal text-gray-500">5S起泡</span></h3>
+                        <ul class="space-y-3">
+                            <li class="flex items-start">
+                                <i class="fa fa-check-circle text-primary mt-1 mr-3"></i>
+                                <span>5秒轻松起泡</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check-circle text-primary mt-1 mr-3"></i>
+                                <span>迅速起泡</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check-circle text-primary mt-1 mr-3"></i>
+                                <span>泡沫绵密</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- 冲洗特性 -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden transform transition-all duration-300 hover:shadow-xl hover:-translate-y-2" data-aos="fade-up" data-aos-delay="300">
+                    <div class="aspect-square overflow-hidden">
+                        <!-- 修改：冲洗 - 冲洗.png -->
+                        <img src="images/冲洗.png" alt="易冲洗洗发皂" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold text-primary mb-4">冲洗 <span class="text-xl font-normal text-gray-500">易冲洗不伤发</span></h3>
+                        <ul class="space-y-3">
+                            <li class="flex items-start">
+                                <i class="fa fa-check-circle text-primary mt-1 mr-3"></i>
+                                <span>易冲洗不伤发</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check-circle text-primary mt-1 mr-3"></i>
+                                <span>无皂垢</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check-circle text-primary mt-1 mr-3"></i>
+                                <span>不干涩，不打结</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 产品展示页 -->
+    <section id="product-gallery" class="py-32 relative overflow-hidden">
+        <!-- 背景图片 -->
+        <div class="absolute inset-0 z-0">
+            <!-- 修改：自然背景 - 背景.png -->
+            <img src="images/背景.png" alt="自然背景" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-primary bg-opacity-40"></div>
+        </div>
+        
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="text-center mb-20" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-6 text-shadow">产品展示</h2>
+                
+                <!-- 装饰性分隔线 -->
+                <div class="flex items-center justify-center mb-10">
+                    <div class="w-16 h-1 bg-white bg-opacity-30 rounded-full"></div>
+                    <div class="mx-4 text-white">
+                        <i class="fa fa-leaf text-2xl"></i>
+                    </div>
+                    <div class="w-16 h-1 bg-white bg-opacity-30 rounded-full"></div>
+                </div>
+            </div>
+            
+            <div class="max-w-2xl mx-auto">
+                <!-- 单一产品图片展示 -->
+                <div class="relative rounded-xl overflow-hidden shadow-2xl transform transition-all duration-500 hover:shadow-primary/30" data-aos="zoom-in">
+                    <!-- 修改：产品细节 - 效果图3.png -->
+                    <img src="images/效果图3.png" alt="乌斯曼草侧柏洗发皂" class="w-full h-auto rounded-xl" style="border: none;">
+                    
+                    <!-- 悬停效果 -->
+                    <div class="absolute inset-0 bg-primary bg-opacity-0 hover:bg-opacity-20 transition-all duration-300 flex items-center justify-center">
+                        <div class="scale-0 hover:scale-100 transition-transform duration-300">
+                            <span class="bg-white text-primary font-bold px-6 py-3 rounded-full">乌斯曼草侧柏洗发皂</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 行动号召区 -->
+    <section id="cta" class="py-20 bg-primary text-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-3xl mx-auto text-center" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold mb-6">立即解锁自然植萃洗护</h2>
+                <p class="text-xl mb-10">用一块乌斯曼草侧柏叶洗发皂，换一头清爽蓬松的柔滑秀发，让每一次洗头都成为发丝的滋养时刻～</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-dark text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="md:col-span-2">
+                    <div class="flex items-center mb-6">
+                        <!-- 修改：页脚logo，为了保持一致也使用 logo2.png -->
+                        <img src="images/logo2.png" alt="菁静皂艺" class="h-10">
+                        <span class="ml-3 text-xl font-bold">菁静皂艺</span>
+                    </div>
+                    <p class="text-gray-400 mb-6">专注天然植萃洗护，为您带来健康秀发</p>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center">
+                <p class="text-gray-400">© 2025 菁静皂艺. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 返回顶部按钮 -->
+    <button id="back-to-top" class="fixed bottom-8 right-8 bg-primary text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg opacity-0 invisible transition-all-300">
+        <i class="fa fa-arrow-up"></i>
+    </button>
+
+    <script>
+        // 初始化AOS动画库
+        document.addEventListener('DOMContentLoaded', function() {
+            AOS.init({
+                duration: 800,
+                easing: 'ease-in-out',
+                once: true
+            });
+            
+            // 移动端菜单切换
+            const menuToggle = document.getElementById('menu-toggle');
+            const mobileMenu = document.getElementById('mobile-menu');
+            
+            menuToggle.addEventListener('click', function() {
+                mobileMenu.classList.toggle('hidden');
+                
+                // 切换图标
+                const icon = menuToggle.querySelector('i');
+                if (mobileMenu.classList.contains('hidden')) {
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                } else {
+                    icon.classList.remove('fa-bars');
+                    icon.classList.add('fa-times');
+                }
+            });
+            
+            // 平滑滚动
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                        
+                        // 如果是移动端，点击后关闭菜单
+                        if (!mobileMenu.classList.contains('hidden')) {
+                            mobileMenu.classList.add('hidden');
+                            const icon = menuToggle.querySelector('i');
+                            icon.classList.remove('fa-times');
+                            icon.classList.add('fa-bars');
+                        }
+                    }
+                });
+            });
+            
+            // 返回顶部按钮
+            const backToTopButton = document.getElementById('back-to-top');
+            
+            window.addEventListener('scroll', function() {
+                if (window.pageYOffset > 300) {
+                    backToTopButton.classList.remove('opacity-0', 'invisible');
+                    backToTopButton.classList.add('opacity-100', 'visible');
+                } else {
+                    backToTopButton.classList.remove('opacity-100', 'visible');
+                    backToTopButton.classList.add('opacity-0', 'invisible');
+                }
+            });
+            
+            backToTopButton.addEventListener('click', function() {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+            
+            // 产品图片悬停效果
+            const productImages = document.querySelectorAll('.product-image-container img');
+            productImages.forEach(image => {
+                image.addEventListener('mouseenter', function() {
+                    this.style.transform = 'scale(1.05) rotate(2deg)';
+                    this.style.transition = 'all 0.3s ease';
+                });
+                
+                image.addEventListener('mouseleave', function() {
+                    this.style.transform = 'scale(1) rotate(0)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
